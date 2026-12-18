@@ -117,6 +117,27 @@ class GenerateImageTest(ClientTest):
         )
         self.assertEqual(result["status"], "completed")
 
+    def test_transient_poll_failures_retry(self) -> None:
+        result = self.run_with(
+            [
+                {"status": "success", "data": {"id": "gen-4", "status": "pending"}},
+                http_error(502, {"status": "error", "message": "bad gateway"}),
+                urllib.error.URLError("connection reset"),
+                {
+                    "status": "success",
+                    "data": {"id": "gen-4", "status": "completed", "images": [{"url": "https://cdn.example/c.png"}]},
+                },
+            ]
+        )
+        self.assertEqual(result["status"], "completed")
+
+    def test_persistent_poll_failure_names_the_generation(self) -> None:
+        with self.assertRaisesRegex(ic.ImagineArtError, "gen-5"):
+            self.run_with(
+                [{"status": "success", "data": {"id": "gen-5", "status": "pending"}}]
+                + [http_error(503, {"status": "error", "message": "down"})] * 6
+            )
+
     def test_api_error_message_surfaces(self) -> None:
         with self.assertRaisesRegex(ic.ImagineArtError, "Out of credits"):
             self.run_with([http_error(402, {"status": "error", "code": 1210, "message": "Out of credits"})])

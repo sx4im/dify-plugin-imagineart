@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
@@ -43,10 +44,13 @@ EDIT_ASPECT_RATIOS = [
 
 
 class ImagineArtError(Exception):
-    def __init__(self, message: str, retry_after: float | None = None) -> None:
+    def __init__(
+        self, message: str, retry_after: float | None = None, status: int | None = None
+    ) -> None:
         super().__init__(message)
         self.message = message
         self.retry_after = retry_after
+        self.status = status
 
 
 def _check_https_url(value: str, field: str) -> str:
@@ -87,7 +91,7 @@ class ImagineArtClient:
                     retry_after = float(error.headers.get("Retry-After", "3"))
                 except (TypeError, ValueError):
                     retry_after = 3.0
-            raise ImagineArtError(message, retry_after=retry_after) from error
+            raise ImagineArtError(message, retry_after=retry_after, status=error.code) from error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise ImagineArtError(f"Could not reach the ImagineArt API: {error}") from error
         except (ValueError, UnicodeDecodeError) as error:
@@ -106,6 +110,7 @@ class ImagineArtClient:
             raise ImagineArtError("The ImagineArt API did not return a generation id.")
         interval = 3 if kind == "image" else 5
         deadline = time.monotonic() + 600
+        failures = 0
         while generation.get("status") not in ("completed", "failed"):
             if time.monotonic() >= deadline:
                 raise ImagineArtError(
@@ -114,11 +119,24 @@ class ImagineArtClient:
                 )
             time.sleep(interval)
             try:
-                generation = self._request("GET", f"/generations/{generation_id}/status")
+                generation = self._request(
+                    "GET", f"/generations/{urllib.parse.quote(str(generation_id), safe='')}/status"
+                )
+                failures = 0
             except ImagineArtError as error:
-                if error.retry_after is None:
-                    raise
-                time.sleep(min(error.retry_after, 30))
+                # The generation keeps running whatever happens to one poll,
+                # so a rate limit, a server error or a dropped connection is
+                # retried a few times before giving up. Giving up names the
+                # generation so the caller does not resubmit and pay twice.
+                if error.retry_after is not None:
+                    time.sleep(min(error.retry_after, 30))
+                    continue
+                failures += 1
+                if failures > 5 or (error.status is not None and error.status < 500):
+                    raise ImagineArtError(
+                        f"Lost track of generation {generation_id}: {error.message} "
+                        "Check it in your ImagineArt API history before resubmitting."
+                    ) from error
         if generation.get("status") == "failed":
             raise ImagineArtError(
                 str(generation.get("message") or generation.get("error") or "The generation failed. Failed generations are refunded.")
