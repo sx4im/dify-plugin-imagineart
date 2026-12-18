@@ -1,0 +1,40 @@
+version: 0.0.1
+type: plugin
+author: sx4im
+name: imagineart
+label:
+  en_US: ImagineArt
+  zh_Hans: ImagineArt
+description:
+  en_US: Generate images with ImagineArt 2.0, edit them with ImagineArt 2.0 Edit, and turn an image plus audio into a Frame 1.0 video, all from Dify workflows and agents.
+  zh_Hans: 在 Dify 工作流和 Agent 中使用 ImagineArt 2.0 生成图片、使用 ImagineArt 2.0 Edit 编辑图片，并将图片与音频生成 Frame 1.0 视频。
+created_at: "2026-12-18T14:45:00+05:00"
+icon: icon.png
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/imagineart.yaml
+tags:
+  - image
+  - videos
+meta:
+  version: 0.0.1
+  minimum_dify_version: "1.0.0"
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+privacy: PRIVACY.md
+contact: msaimshafique4664@gmail.com
+repo: https://github.com/sx4im/dify-plugin-imagineart
+verified: false
+network:
+  domains:
+    - api.imagine.art

@@ -1,0 +1,34 @@
+identity:
+  author: sx4im
+  name: imagineart
+  label:
+    en_US: ImagineArt
+    zh_Hans: ImagineArt
+  description:
+    en_US: Generate and edit images and create frame videos with ImagineArt models.
+    zh_Hans: 使用 ImagineArt 模型生成和编辑图片，并创建 Frame 视频。
+  icon: icon.png
+  tags:
+    - image
+    - videos
+credentials_for_provider:
+  imagine_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: ImagineArt API key
+      zh_Hans: ImagineArt API 密钥
+    placeholder:
+      en_US: Paste your IMAGINE_API_KEY
+      zh_Hans: 粘贴你的 IMAGINE_API_KEY
+    help:
+      en_US: Create a key at platform.imagine.art under API keys. It is sent only to api.imagine.art.
+      zh_Hans: 在 platform.imagine.art 的 API keys 中创建密钥。密钥仅发送至 api.imagine.art。
+    url: https://platform.imagine.art
+tools:
+  - tools/generate_image.yaml
+  - tools/edit_image.yaml
+  - tools/generate_frame_video.yaml
+extra:
+  python:
+    source: provider/imagineart.py

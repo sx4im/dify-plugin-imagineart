@@ -1,0 +1,220 @@
+identity:
+  name: imagineart_generate_image
+  author: sx4im
+  label:
+    en_US: Generate Image
+    zh_Hans: 生成图片
+description:
+  human:
+    en_US: Generate an image from a text prompt with ImagineArt 2.0, 1.5 Pro, or 1.5.
+    zh_Hans: 使用 ImagineArt 2.0、1.5 Pro 或 1.5 根据文本提示词生成图片。
+  llm: Generate one image from a prompt with an ImagineArt image model. Returns image_urls when the generation completes. Generation is billed per image to the configured ImagineArt account.
+parameters:
+- name: model
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Model
+    zh_Hans: 模型
+  human_description:
+    en_US: imagineart-2.0 is the current flagship. The 1.5 models are cheaper and support styles.
+    zh_Hans: imagineart-2.0 是当前旗舰模型。1.5 模型价格更低并支持风格。
+  llm_description: imagineart-2.0 is the current flagship. The 1.5 models are cheaper and support styles.
+  default: imagineart-2.0
+  options:
+  - value: 'imagineart-2.0'
+    label:
+      en_US: 'imagineart-2.0'
+      zh_Hans: 'imagineart-2.0'
+  - value: 'imagineart-1.5-pro'
+    label:
+      en_US: 'imagineart-1.5-pro'
+      zh_Hans: 'imagineart-1.5-pro'
+  - value: 'imagineart-1.5'
+    label:
+      en_US: 'imagineart-1.5'
+      zh_Hans: 'imagineart-1.5'
+- name: prompt
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Prompt
+    zh_Hans: 提示词
+  human_description:
+    en_US: What to create, up to 2000 characters.
+    zh_Hans: 要生成的内容，最多 2000 个字符。
+  llm_description: What to create, up to 2000 characters.
+- name: aspect_ratio
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Aspect ratio
+    zh_Hans: 宽高比
+  human_description:
+    en_US: Optional. 21:9, 4:5 and 5:4 work on imagineart-2.0 only; 1:3 and 3:1 on the 1.5 models only.
+    zh_Hans: 可选。21:9、4:5、5:4 仅适用于 imagineart-2.0；1:3、3:1 仅适用于 1.5 模型。
+  llm_description: Optional. 21:9, 4:5 and 5:4 work on imagineart-2.0 only; 1:3 and 3:1 on the 1.5 models only.
+  options:
+  - value: '1:1'
+    label:
+      en_US: '1:1'
+      zh_Hans: '1:1'
+  - value: '9:16'
+    label:
+      en_US: '9:16'
+      zh_Hans: '9:16'
+  - value: '16:9'
+    label:
+      en_US: '16:9'
+      zh_Hans: '16:9'
+  - value: '4:3'
+    label:
+      en_US: '4:3'
+      zh_Hans: '4:3'
+  - value: '3:4'
+    label:
+      en_US: '3:4'
+      zh_Hans: '3:4'
+  - value: '2:3'
+    label:
+      en_US: '2:3'
+      zh_Hans: '2:3'
+  - value: '3:2'
+    label:
+      en_US: '3:2'
+      zh_Hans: '3:2'
+  - value: '21:9'
+    label:
+      en_US: '21:9'
+      zh_Hans: '21:9'
+  - value: '4:5'
+    label:
+      en_US: '4:5'
+      zh_Hans: '4:5'
+  - value: '5:4'
+    label:
+      en_US: '5:4'
+      zh_Hans: '5:4'
+  - value: '1:3'
+    label:
+      en_US: '1:3'
+      zh_Hans: '1:3'
+  - value: '3:1'
+    label:
+      en_US: '3:1'
+      zh_Hans: '3:1'
+- name: style
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Style
+    zh_Hans: 风格
+  human_description:
+    en_US: Optional look for imagineart-1.5 and imagineart-1.5-pro. Leave empty for imagineart-2.0.
+    zh_Hans: imagineart-1.5 和 imagineart-1.5-pro 的可选风格。imagineart-2.0 请留空。
+  llm_description: Optional look for imagineart-1.5 and imagineart-1.5-pro. Leave empty for imagineart-2.0.
+  options:
+  - value: 'grain'
+    label:
+      en_US: 'grain'
+      zh_Hans: 'grain'
+  - value: 'silver'
+    label:
+      en_US: 'silver'
+      zh_Hans: 'silver'
+  - value: 'golden'
+    label:
+      en_US: 'golden'
+      zh_Hans: 'golden'
+  - value: 'arctic'
+    label:
+      en_US: 'arctic'
+      zh_Hans: 'arctic'
+  - value: 'vivid'
+    label:
+      en_US: 'vivid'
+      zh_Hans: 'vivid'
+  - value: 'monochrome'
+    label:
+      en_US: 'monochrome'
+      zh_Hans: 'monochrome'
+  - value: 'midnight'
+    label:
+      en_US: 'midnight'
+      zh_Hans: 'midnight'
+  - value: 'symmetry'
+    label:
+      en_US: 'symmetry'
+      zh_Hans: 'symmetry'
+  - value: 'sunbaked'
+    label:
+      en_US: 'sunbaked'
+      zh_Hans: 'sunbaked'
+  - value: 'dust'
+    label:
+      en_US: 'dust'
+      zh_Hans: 'dust'
+  - value: 'polished'
+    label:
+      en_US: 'polished'
+      zh_Hans: 'polished'
+  - value: 'dread'
+    label:
+      en_US: 'dread'
+      zh_Hans: 'dread'
+  - value: 'bleached'
+    label:
+      en_US: 'bleached'
+      zh_Hans: 'bleached'
+  - value: 'graphic'
+    label:
+      en_US: 'graphic'
+      zh_Hans: 'graphic'
+  - value: 'neon'
+    label:
+      en_US: 'neon'
+      zh_Hans: 'neon'
+  - value: 'honey'
+    label:
+      en_US: 'honey'
+      zh_Hans: 'honey'
+  - value: 'shadow'
+    label:
+      en_US: 'shadow'
+      zh_Hans: 'shadow'
+  - value: 'crystal'
+    label:
+      en_US: 'crystal'
+      zh_Hans: 'crystal'
+  - value: 'kodak'
+    label:
+      en_US: 'kodak'
+      zh_Hans: 'kodak'
+  - value: 'mist'
+    label:
+      en_US: 'mist'
+      zh_Hans: 'mist'
+output_schema:
+  type: object
+  properties:
+    generation_id:
+      type: string
+    model:
+      type: string
+    status:
+      type: string
+    image_urls:
+      type: array
+      items:
+        type: string
+    result:
+      type: object
+      allOf:
+      - type: object
+extra:
+  python:
+    source: tools/generate_image.py

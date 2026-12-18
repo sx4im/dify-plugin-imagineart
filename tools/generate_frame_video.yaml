@@ -1,0 +1,86 @@
+identity:
+  name: imagineart_generate_frame_video
+  author: sx4im
+  label:
+    en_US: Generate Frame Video
+    zh_Hans: 生成 Frame 视频
+description:
+  human:
+    en_US: Turn a still image and an audio clip into a talking-frame video with ImagineArt Frame 1.0.
+    zh_Hans: 使用 ImagineArt Frame 1.0 将静态图片和音频片段生成为说话视频。
+  llm: Create a video from one image URL and one audio URL (1 to 60 seconds of audio) with ImagineArt Frame 1.0. Returns video_urls when the generation completes.
+parameters:
+- name: image_url
+  type: string
+  required: true
+  form: form
+  label:
+    en_US: Image URL
+    zh_Hans: 图片 URL
+  human_description:
+    en_US: Public https URL of the still image to animate.
+    zh_Hans: 要生成动画的静态图片的公开 https URL。
+  llm_description: Public https URL of the still image to animate.
+- name: audio_url
+  type: string
+  required: true
+  form: form
+  label:
+    en_US: Audio URL
+    zh_Hans: 音频 URL
+  human_description:
+    en_US: Public https URL of the audio clip, 1 to 60 seconds long.
+    zh_Hans: 音频片段的公开 https URL，时长 1 到 60 秒。
+  llm_description: Public https URL of the audio clip, 1 to 60 seconds long.
+- name: resolution
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Resolution
+    zh_Hans: 分辨率
+  human_description:
+    en_US: Output resolution.
+    zh_Hans: 输出分辨率。
+  llm_description: Output resolution.
+  default: 720p
+  options:
+  - value: '480p'
+    label:
+      en_US: '480p'
+      zh_Hans: '480p'
+  - value: '720p'
+    label:
+      en_US: '720p'
+      zh_Hans: '720p'
+- name: prompt
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Prompt
+    zh_Hans: 提示词
+  human_description:
+    en_US: Optional direction for the video, up to 500 characters.
+    zh_Hans: 可选的视频方向描述，最多 500 个字符。
+  llm_description: Optional direction for the video, up to 500 characters.
+output_schema:
+  type: object
+  properties:
+    generation_id:
+      type: string
+    model:
+      type: string
+    status:
+      type: string
+    video_urls:
+      type: array
+      items:
+        type: string
+    result:
+      type: object
+      allOf:
+      - type: object
+extra:
+  python:
+    source: tools/generate_frame_video.py

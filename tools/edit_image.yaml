@@ -1,0 +1,111 @@
+identity:
+  name: imagineart_edit_image
+  author: sx4im
+  label:
+    en_US: Edit Image
+    zh_Hans: 编辑图片
+description:
+  human:
+    en_US: Edit one to three images with a text instruction using ImagineArt 2.0 Edit.
+    zh_Hans: 使用 ImagineArt 2.0 Edit 根据文本指令编辑一到三张图片。
+  llm: Edit an image with ImagineArt 2.0 Edit. The first image URL is the photo to edit; extra URLs are references. Returns image_urls when the edit completes.
+parameters:
+- name: prompt
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Edit instruction
+    zh_Hans: 编辑指令
+  human_description:
+    en_US: The change to make and what to keep, up to 2000 characters.
+    zh_Hans: 要做的修改以及要保留的内容，最多 2000 个字符。
+  llm_description: The change to make and what to keep, up to 2000 characters.
+- name: image_urls
+  type: string
+  required: true
+  form: form
+  label:
+    en_US: Image URLs
+    zh_Hans: 图片 URL
+  human_description:
+    en_US: One to three public https image URLs, one per line. The first is the photo to edit; the rest are references.
+    zh_Hans: 一到三个公开的 https 图片 URL，每行一个。第一个是要编辑的照片，其余为参考图。
+  llm_description: One to three public https image URLs, one per line. The first is the photo to edit; the rest are references.
+- name: aspect_ratio
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Aspect ratio
+    zh_Hans: 宽高比
+  human_description:
+    en_US: auto keeps the input framing.
+    zh_Hans: auto 保持输入图片的构图。
+  llm_description: auto keeps the input framing.
+  default: auto
+  options:
+  - value: 'auto'
+    label:
+      en_US: 'auto'
+      zh_Hans: 'auto'
+  - value: '1:1'
+    label:
+      en_US: '1:1'
+      zh_Hans: '1:1'
+  - value: '9:16'
+    label:
+      en_US: '9:16'
+      zh_Hans: '9:16'
+  - value: '16:9'
+    label:
+      en_US: '16:9'
+      zh_Hans: '16:9'
+  - value: '4:3'
+    label:
+      en_US: '4:3'
+      zh_Hans: '4:3'
+  - value: '3:4'
+    label:
+      en_US: '3:4'
+      zh_Hans: '3:4'
+  - value: '2:3'
+    label:
+      en_US: '2:3'
+      zh_Hans: '2:3'
+  - value: '3:2'
+    label:
+      en_US: '3:2'
+      zh_Hans: '3:2'
+  - value: '21:9'
+    label:
+      en_US: '21:9'
+      zh_Hans: '21:9'
+  - value: '4:5'
+    label:
+      en_US: '4:5'
+      zh_Hans: '4:5'
+  - value: '5:4'
+    label:
+      en_US: '5:4'
+      zh_Hans: '5:4'
+output_schema:
+  type: object
+  properties:
+    generation_id:
+      type: string
+    model:
+      type: string
+    status:
+      type: string
+    image_urls:
+      type: array
+      items:
+        type: string
+    result:
+      type: object
+      allOf:
+      - type: object
+extra:
+  python:
+    source: tools/edit_image.py
